@@ -1,0 +1,30 @@
+# Gradle & build artifacts
+.gradle/
+build/
+app/build/
+captures/
+*.apk
+*.ap_
+*.aab
+*.dex
+*.class
+
+# Local machine configuration
+local.properties
+*.keystore
+*.jks
+
+# IDE
+.idea/
+*.iml
+.DS_Store
+
+# On-device AI models & local databases (never commit large weights or personal indexes)
+*.litertlm
+*.tflite
+*.task
+*.bin
+*.gguf
+*.db
+*.db-wal
+*.db-shm
