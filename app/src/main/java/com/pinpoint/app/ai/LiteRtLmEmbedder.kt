@@ -83,7 +83,7 @@ class LiteRtLmEmbedder(
         withContext(Dispatchers.IO) {
             if (engine == null) ensureModalityLocked(EncoderModality.TEXT_ONLY)
             val prefixed = "$QUERY_PREFIX${query.trim()}"
-            val raw = engine!!.computeEmbedding(Content.text(prefixed)).embedding
+            val raw = engine!!.computeEmbedding(Content.Text(prefixed)).embedding
             VectorMath.truncateAndNormalize(raw, targetDim)
         }
     }
@@ -93,7 +93,7 @@ class LiteRtLmEmbedder(
             if (engine == null) ensureModalityLocked(EncoderModality.TEXT_ONLY)
             val safeTitle = title.trim().ifEmpty { "none" }
             val prefixed = "title: $safeTitle | text: ${text.trim()}"
-            val raw = engine!!.computeEmbedding(Content.text(prefixed)).embedding
+            val raw = engine!!.computeEmbedding(Content.Text(prefixed)).embedding
             VectorMath.truncateAndNormalize(raw, targetDim)
         }
     }
@@ -104,7 +104,7 @@ class LiteRtLmEmbedder(
                 ensureModalityLocked(EncoderModality.TEXT_AND_VISION)
             }
             // Images MUST be passed without any text instruction prefix.
-            val raw = engine!!.computeEmbedding(Content.image(imageFile.absolutePath)).embedding
+            val raw = engine!!.computeEmbedding(Content.ImageFile(imageFile.absolutePath)).embedding
             VectorMath.truncateAndNormalize(raw, targetDim)
         }
     }
