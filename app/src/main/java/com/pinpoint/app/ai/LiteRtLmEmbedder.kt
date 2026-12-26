@@ -2,9 +2,9 @@ package com.pinpoint.app.ai
 
 import android.content.Context
 import com.google.ai.edge.litertlm.Backend
-import com.google.ai.edge.litertlm.Content
 import com.google.ai.edge.litertlm.EmbeddingEngine
 import com.google.ai.edge.litertlm.EmbeddingEngineConfig
+import com.google.ai.edge.litertlm.InputData
 import com.pinpoint.app.data.db.VectorMath
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.sync.Mutex
@@ -83,7 +83,7 @@ class LiteRtLmEmbedder(
         withContext(Dispatchers.IO) {
             if (engine == null) ensureModalityLocked(EncoderModality.TEXT_ONLY)
             val prefixed = "$QUERY_PREFIX${query.trim()}"
-            val raw = engine!!.computeEmbedding(Content.Text(prefixed)).embedding
+            val raw = engine!!.computeEmbedding(listOf(InputData.Text(prefixed))).embedding
             VectorMath.truncateAndNormalize(raw, targetDim)
         }
     }
@@ -93,7 +93,7 @@ class LiteRtLmEmbedder(
             if (engine == null) ensureModalityLocked(EncoderModality.TEXT_ONLY)
             val safeTitle = title.trim().ifEmpty { "none" }
             val prefixed = "title: $safeTitle | text: ${text.trim()}"
-            val raw = engine!!.computeEmbedding(Content.Text(prefixed)).embedding
+            val raw = engine!!.computeEmbedding(listOf(InputData.Text(prefixed))).embedding
             VectorMath.truncateAndNormalize(raw, targetDim)
         }
     }
@@ -104,7 +104,7 @@ class LiteRtLmEmbedder(
                 ensureModalityLocked(EncoderModality.TEXT_AND_VISION)
             }
             // Images MUST be passed without any text instruction prefix.
-            val raw = engine!!.computeEmbedding(Content.ImageFile(imageFile.absolutePath)).embedding
+            val raw = engine!!.computeEmbedding(listOf(InputData.Image(imageFile.readBytes()))).embedding
             VectorMath.truncateAndNormalize(raw, targetDim)
         }
     }
